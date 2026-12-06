@@ -14,8 +14,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip project files
-        run: unzip -o "*.zip"
+      - name: Unzip and patch AIDL
+        run: |
+          unzip -o "*.zip"
+          printf 'package com.prokeymapper.android;\n\ninterface IInputBridge {\n    boolean ping() = 1;\n    String getLastError() = 2;\n    boolean pointerDown(int id, float x, float y) = 3;\n    boolean pointerMove(int id, float x, float y) = 4;\n    boolean pointerUp(int id) = 5;\n    void releaseAll() = 6;\n    void destroy() = 16777114;\n}\n' > app/src/main/aidl/com/prokeymapper/android/IInputBridge.aidl
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
